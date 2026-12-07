@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrimeShield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="PrimeShield" class="logo">
+        <div class="brand-text">
+          <h1>PrimeShield</h1>
+          <span class="status-pill" id="status-pill">
+            <span class="dot"></span>
+            <span id="status-label">Active</span>
+          </span>
+        </div>
+      </div>
+      <label class="master-switch" title="Toggle PrimeShield protection">
+        <input type="checkbox" id="toggle-enabled" checked>
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats-grid" aria-label="Blocked statistics">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">Total Blocked</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-cuepoints">0</div>
+        <div class="stat-label">Cuepoints</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-manifests">0</div>
+        <div class="stat-label">Manifests</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-skipped">0</div>
+        <div class="stat-label">Skipped</div>
+      </div>
+    </section>
+
+    <section class="controls" id="controls-panel">
+      <div class="section-title">Protection Layers</div>
+
+      <label class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Playback API &amp; Cuepoint Blocker</div>
+          <div class="toggle-desc">Strips ad cuepoints from GetPlaybackResources</div>
+        </div>
+        <input type="checkbox" id="toggle-apiPrune" checked>
+        <span class="mini-switch"></span>
+      </label>
+
+      <label class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">DASH / HLS Manifest Stripper</div>
+          <div class="toggle-desc">Removes Ad &amp; Draper periods from .mpd / .m3u8</div>
+        </div>
+        <input type="checkbox" id="toggle-manifestPrune" checked>
+        <span class="mini-switch"></span>
+      </label>
+
+      <label class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Auto-Skip Promos &amp; Trailers</div>
+          <div class="toggle-desc">Instantly clicks pre-roll Skip buttons</div>
+        </div>
+        <input type="checkbox" id="toggle-skipPromos" checked>
+        <span class="mini-switch"></span>
+      </label>
+
+      <label class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Smart Seek &amp; 16x Fallback</div>
+          <div class="toggle-desc">Fast-forwards if an SSAI ad slips through</div>
+        </div>
+        <input type="checkbox" id="toggle-fallbackSkip" checked>
+        <span class="mini-switch"></span>
+      </label>
+
+      <label class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Mute &amp; Hide Fallback Ads</div>
+          <div class="toggle-desc">Mutes audio &amp; covers ad screen until show resumes</div>
+        </div>
+        <input type="checkbox" id="toggle-muteAds" checked>
+        <span class="mini-switch"></span>
+      </label>
+
+      <label class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Hide Pause Ads</div>
+          <div class="toggle-desc">Removes ad overlays when video is paused</div>
+        </div>
+        <input type="checkbox" id="toggle-hidePauseAds" checked>
+        <span class="mini-switch"></span>
+      </label>
+
+      <label class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Auto-Skip Intro &amp; Recap</div>
+          <div class="toggle-desc">Automatically clicks Skip Intro / Recap</div>
+        </div>
+        <input type="checkbox" id="toggle-skipIntro">
+        <span class="mini-switch"></span>
+      </label>
+
+      <div class="section-divider"></div>
+      <div class="section-title">Binge Controls</div>
+
+      <label class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Netflix-Style Next Episode Button</div>
+          <div class="toggle-desc">Shows button before credits (or press Shift+N)</div>
+        </div>
+        <input type="checkbox" id="toggle-nextEpisodeButton" checked>
+        <span class="mini-switch"></span>
+      </label>
+
+      <label class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Auto-Play Next Episode (5s)</div>
+          <div class="toggle-desc">Counts down 5s before end credits &amp; plays next</div>
+        </div>
+        <input type="checkbox" id="toggle-autoNextEpisode" checked>
+        <span class="mini-switch"></span>
+      </label>
+    </section>
+
+    <footer class="footer">
+      <button class="btn btn-primary" id="btn-open-prime">Open Prime Video</button>
+      <button class="btn btn-ghost" id="btn-reset">Reset Stats</button>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
